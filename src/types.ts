@@ -79,7 +79,7 @@ export type EmailParams = {
   /** Custom headers, sent as you write them. `List-Unsubscribe` is allowed; From, To, Subject and the like are refused. */
   headers?: Record<string, string>
   tags?: TagsInput
-  /** Send later: up to 30 days ahead. In the past = now. */
+  /** Send later: up to 7 days ahead. In the past = now. Needs a Growth plan or higher, test keys too (`403 plan_required`). */
   scheduledAt?: DateInput
   /** Drop the email (refunded) if it can't leave by then — for codes that expire. */
   expiresAt?: DateInput

@@ -79,7 +79,9 @@ export interface paths {
         head?: never;
         /**
          * Reschedule an email
-         * @description Changes `scheduled_at` while the email is still `scheduled`.
+         * @description Changes `scheduled_at` while the email is still `scheduled`, up to 7
+         *     days ahead. Needs a Growth plan or higher in force (`plan_required`);
+         *     an email scheduled before a downgrade can still be canceled.
          */
         patch: operations["rescheduleEmail"];
         trace?: never;
@@ -315,7 +317,8 @@ export interface components {
             tags?: components["schemas"]["TagsInput"];
             /**
              * Format: date-time
-             * @description Up to 30 days ahead. In the past = now.
+             * @description Up to 7 days ahead; in the past = now. Needs a Growth plan or
+             *     higher in force, test keys too (`403 plan_required`).
              */
             scheduled_at?: string;
             /**
@@ -526,7 +529,7 @@ export interface components {
             size: number;
         };
         /** @enum {string} */
-        ErrorCode: "invalid_json" | "invalid_idempotency_key" | "validation_error" | "missing_api_key" | "invalid_api_key" | "restricted_api_key" | "domain_not_verified" | "sender_not_allowed" | "not_approved" | "sending_paused" | "not_found" | "idempotency_conflict" | "idempotency_in_flight" | "payload_too_large" | "invalid_attachment" | "too_many_recipients" | "schedule_out_of_range" | "insufficient_balance" | "rate_limit_exceeded" | "daily_limit_reached" | "internal_error" | "sending_unavailable";
+        ErrorCode: "invalid_json" | "invalid_idempotency_key" | "validation_error" | "missing_api_key" | "invalid_api_key" | "restricted_api_key" | "domain_not_verified" | "sender_not_allowed" | "not_approved" | "sending_paused" | "plan_required" | "not_found" | "idempotency_conflict" | "idempotency_in_flight" | "payload_too_large" | "invalid_attachment" | "too_many_recipients" | "schedule_out_of_range" | "insufficient_balance" | "rate_limit_exceeded" | "daily_limit_reached" | "internal_error" | "sending_unavailable";
         Error: {
             error: {
                 code: components["schemas"]["ErrorCode"];
@@ -733,7 +736,8 @@ export interface components {
         };
         /**
          * @description `restricted_api_key`, `domain_not_verified`, `sender_not_allowed`,
-         *     `not_approved` or `sending_paused`.
+         *     `not_approved`, `sending_paused` or `plan_required` (`scheduled_at`
+         *     without a Growth plan or higher).
          */
         SendForbidden: {
             headers: {
@@ -746,6 +750,25 @@ export interface components {
                  *         "code": "domain_not_verified",
                  *         "message": "daringaming.com is not verified in this workspace.",
                  *         "docs": "https://charchy.krd/docs/errors#domain_not_verified"
+                 *       }
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description `restricted_api_key` (a sending-only key) or `plan_required` (no Growth plan or higher in force). */
+        RescheduleForbidden: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "error": {
+                 *         "code": "plan_required",
+                 *         "field": "scheduled_at",
+                 *         "message": "Scheduled sending needs the Charchy Send Growth plan or higher.",
+                 *         "docs": "https://charchy.krd/docs/errors#plan_required"
                  *       }
                  *     }
                  */
@@ -835,7 +858,7 @@ export interface components {
                  *       "error": {
                  *         "code": "schedule_out_of_range",
                  *         "field": "scheduled_at",
-                 *         "message": "scheduled_at is more than 30 days ahead.",
+                 *         "message": "scheduled_at is more than 7 days ahead.",
                  *         "docs": "https://charchy.krd/docs/errors#schedule_out_of_range"
                  *       }
                  *     }
@@ -1126,7 +1149,7 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
-            403: components["responses"]["RestrictedKey"];
+            403: components["responses"]["RescheduleForbidden"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["Unprocessable"];
             429: components["responses"]["TooManyRequests"];

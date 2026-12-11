@@ -2,6 +2,14 @@
 
 `@charchy/send` follows semantic versioning. Until 1.0 (after the private beta), a minor version may change the API; a patch never does.
 
+## 0.3.1 — 2026-12-11
+
+For an API change; no SDK behaviour changes.
+
+- `plan_required` joins `ApiErrorCode`: `403` when an email is sent with `scheduledAt`, or rescheduled with `emails.update`, without a Growth plan or higher in force — test keys too. Canceling a scheduled email still works on any plan.
+- `scheduledAt` is at most 7 days ahead (was 30). Emails already scheduled further out still go.
+- `openapi/openapi.yaml` and the generated types follow the API.
+
 ## 0.3.0 — 2026-12-11
 
 - Node 22 or newer (`engines.node` `>=22`). Node 18 and 20 are past end of life; Node 18's `node:crypto` fallback for Web Crypto is removed, since every supported runtime has a global `crypto`. Bun, Deno, Vercel Edge and Cloudflare Workers are unchanged.

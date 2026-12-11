@@ -198,7 +198,7 @@ export class Emails {
     }
   }
 
-  /** `PATCH /v1/emails/{id}` — a new `scheduledAt` while the email is still `scheduled`. */
+  /** `PATCH /v1/emails/{id}` — a new `scheduledAt` (up to 7 days ahead) while the email is still `scheduled`. Needs a Growth plan or higher (`plan_required`). */
   async update(id: string, params: { scheduledAt: DateInput }, options?: RequestOptions): Promise<Result<RescheduledEmail>> {
     const invalid = checkEmailId(id)
     if (invalid) return localFailure(invalid)

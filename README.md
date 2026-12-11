@@ -124,7 +124,7 @@ await send.emails.send(
 ```
 
 - **Addresses** are a string (`"a@b.com"`, `"Name <a@b.com>"`), `{ name, email }`, or an array of them. The SDK writes `{ name, email }` safely: a name with a comma or quote is quoted and escaped, so it can never split into two recipients; Kurdish and Arabic names are kept as they are. Line breaks and control characters are refused.
-- **Times:** `scheduledAt` and `expiresAt` take a `Date`, an ISO 8601 string (sent as it is), or a duration from now — `"30s"`, `"10m"`, `"2h"`, `"1d"` — turned into an ISO time with your server's clock. The API itself takes ISO 8601 only. `expiresAt` must be in the future and after `scheduledAt`.
+- **Times:** `scheduledAt` and `expiresAt` take a `Date`, an ISO 8601 string (sent as it is), or a duration from now — `"30s"`, `"10m"`, `"2h"`, `"1d"` — turned into an ISO time with your server's clock. The API itself takes ISO 8601 only. `expiresAt` must be in the future and after `scheduledAt`. `scheduledAt` is at most 7 days ahead and needs a Growth plan or higher, test keys too (`403 plan_required`).
 
 ```ts
 await send.emails.send({ from, to, subject: "Your appointment is tomorrow", text: "See you at 10:00.", scheduledAt: "1d", expiresAt: "26h" })
@@ -215,7 +215,7 @@ await send.emails.update("em_8f2k1x9q4w7m3n5p6r0s2t4v", { scheduledAt: "2026-11-
 await send.emails.cancel("em_8f2k1x9q4w7m3n5p6r0s2t4v") // while scheduled or queued; refunded; canceling twice answers the same
 ```
 
-Reading, rescheduling and canceling need a key with **full** permission.
+Reading, rescheduling and canceling need a key with **full** permission. Rescheduling also needs a Growth plan or higher (`plan_required`); canceling does not.
 
 ## Images
 

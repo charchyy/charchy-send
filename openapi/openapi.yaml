@@ -8,7 +8,7 @@
 # Change this file in the same commit as the behaviour it describes. Error
 # codes and field names are published to developers: never rename one.
 #
-# The public SDK (github.com/charchyy/charchy-send) generates its types from
+# The public SDK (github.com/charchyy/charchy-send-node) generates its types from
 # this file as published at charchy.krd/docs/openapi.yaml — keep changes
 # additive.
 openapi: 3.1.0
@@ -225,7 +225,10 @@ paths:
       tags: [Emails]
       operationId: rescheduleEmail
       summary: Reschedule an email
-      description: Changes `scheduled_at` while the email is still `scheduled`.
+      description: |
+        Changes `scheduled_at` while the email is still `scheduled`, up to 7
+        days ahead. Needs a Growth plan or higher in force (`plan_required`);
+        an email scheduled before a downgrade can still be canceled.
       requestBody:
         required: true
         content:
@@ -241,7 +244,7 @@ paths:
                 $ref: "#/components/schemas/RescheduledEmail"
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/RestrictedKey" }
+        "403": { $ref: "#/components/responses/RescheduleForbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
         "422": { $ref: "#/components/responses/Unprocessable" }
         "429": { $ref: "#/components/responses/TooManyRequests" }
@@ -584,7 +587,9 @@ components:
         scheduled_at:
           type: string
           format: date-time
-          description: Up to 30 days ahead. In the past = now.
+          description: |
+            Up to 7 days ahead; in the past = now. Needs a Growth plan or
+            higher in force, test keys too (`403 plan_required`).
         expires_at:
           type: string
           format: date-time
@@ -801,6 +806,7 @@ components:
         - sender_not_allowed
         - not_approved
         - sending_paused
+        - plan_required
         - not_found
         - idempotency_conflict
         - idempotency_in_flight
@@ -1001,7 +1007,8 @@ components:
     SendForbidden:
       description: |
         `restricted_api_key`, `domain_not_verified`, `sender_not_allowed`,
-        `not_approved` or `sending_paused`.
+        `not_approved`, `sending_paused` or `plan_required` (`scheduled_at`
+        without a Growth plan or higher).
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
@@ -1010,6 +1017,17 @@ components:
               code: domain_not_verified
               message: daringaming.com is not verified in this workspace.
               docs: https://charchy.krd/docs/errors#domain_not_verified
+    RescheduleForbidden:
+      description: "`restricted_api_key` (a sending-only key) or `plan_required` (no Growth plan or higher in force)."
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: plan_required
+              field: scheduled_at
+              message: Scheduled sending needs the Charchy Send Growth plan or higher.
+              docs: https://charchy.krd/docs/errors#plan_required
     RestrictedKey:
       description: "`restricted_api_key` — a sending-only key on a read endpoint."
       content:
@@ -1059,7 +1077,7 @@ components:
             error:
               code: schedule_out_of_range
               field: scheduled_at
-              message: scheduled_at is more than 30 days ahead.
+              message: scheduled_at is more than 7 days ahead.
               docs: https://charchy.krd/docs/errors#schedule_out_of_range
     TooManyRequests:
       description: "`rate_limit_exceeded` (over 10 requests a second) or `daily_limit_reached`. Retry after `Retry-After`."

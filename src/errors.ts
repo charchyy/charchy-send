@@ -13,6 +13,7 @@ export type ApiErrorCode =
   | "sender_not_allowed"
   | "not_approved"
   | "sending_paused"
+  | "plan_required"
   | "not_found"
   | "idempotency_conflict"
   | "idempotency_in_flight"
