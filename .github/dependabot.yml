@@ -15,3 +15,12 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    ignore:
+      # TypeScript 7 (the native compiler) has no JavaScript compiler API yet,
+      # which openapi-typescript needs: `generate:check` fails on it.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # The SDK supports Node 18+; @types/node follows the Node line CI runs on,
+      # not the newest major.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
