@@ -13,7 +13,7 @@
    - Rules: **Restrict creations**, **Restrict updates**, **Restrict deletions**, **Block force pushes**.
    - Bypass list: repository admins only.
 3. **npm Trusted Publisher** — on npmjs.com, package `@charchy/send` → Settings → Trusted publishing → GitHub Actions:
-   - Organization or user `charchyy` · Repository `charchy-send` · Workflow filename `publish.yml` · Environment name `npm`
+   - Organization or user `charchyy` · Repository `charchy-send-node` (renamed from `charchy-send` on 2026-12-11: a trusted publisher made for the old name no longer matches) · Workflow filename `publish.yml` · Environment name `npm`
    - Allowed actions: leave **Allow `npm publish`** and **Allow `npm dist-tag`** unticked. CI only stages (`npm stage publish` is always allowed); a maintainer approves each version with 2FA.
    - npm sets this up on an existing package, so the first version is published by hand (below). A new trusted-publisher configuration expires unless it is used within 2 days, and its fields cannot be edited: create it just before the first tagged release (delete and recreate it if it expired).
    - Settings → Publishing access → *Require two-factor authentication and disallow bypass 2fa tokens*. CI keeps working (OIDC is not a token).

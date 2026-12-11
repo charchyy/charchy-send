@@ -35,6 +35,12 @@ jobs:
       - name: Typecheck (source, tests and every README example)
         run: pnpm run typecheck
       - run: pnpm run test
+      - name: Tests again on Hono 4 (the peer range is ^4 || ^5)
+        run: |
+          pnpm add -D hono@^4.13.0
+          pnpm exec vitest run test/hono.test.ts
+          git checkout -- package.json pnpm-lock.yaml
+          pnpm install --frozen-lockfile
       - run: pnpm run build
       - run: npm pack --dry-run
       - name: publint and Are the Types Wrong

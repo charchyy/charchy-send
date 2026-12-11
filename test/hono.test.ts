@@ -367,16 +367,18 @@ describe("charchyWebhook", () => {
     expect(onError.mock.calls[0]![0]).toBeInstanceOf(WebhookBodyUnavailableError)
   })
 
-  it("answers 500 when the body was read as form data", async () => {
+  it("after a form-data read, verifies when Hono kept the raw bytes (Hono 5) and answers 500 when it did not (Hono 4)", async () => {
     const secret = newWebhookSecret()
     const app = new Hono()
+    let rawBytesKept = false
     app.use(async (c, next) => {
       await c.req.formData().catch(() => null)
+      rawBytesKept = Object.keys(c.req.bodyCache ?? {}).includes("arrayBuffer")
       await next()
     })
     app.post("/hook", charchyWebhook({}, { secret, onError: () => {} }))
     const response = await app.request("/hook", signedRequest(secret, deliveredPayload, { headers: { ...signedRequest(secret).headers, "content-type": "application/x-www-form-urlencoded" } }))
-    expect(response.status).toBe(500)
+    expect(response.status).toBe(rawBytesKept ? 204 : 500)
   })
 
   it("types each handler's event by its type", async () => {

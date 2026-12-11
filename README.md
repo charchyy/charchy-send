@@ -373,7 +373,7 @@ Everything is exported: `SendEmailParams`, `BatchEmailParams`, `Address`, `Email
 
 ## Help
 
-Docs: [charchy.krd/docs](https://charchy.krd/docs) — also as Markdown for AI tools at [charchy.krd/llms-full.txt](https://charchy.krd/llms-full.txt). Bugs and feature requests: [GitHub issues](https://github.com/charchyy/charchy-send/issues). Questions about your account: [support@charchy.krd](mailto:support@charchy.krd) (quote `error.requestId`). Security reports: see [SECURITY.md](https://github.com/charchyy/charchy-send/blob/main/SECURITY.md).
+Docs: [charchy.krd/docs](https://charchy.krd/docs) — also as Markdown for AI tools at [charchy.krd/llms-full.txt](https://charchy.krd/llms-full.txt). Bugs and feature requests: [GitHub issues](https://github.com/charchyy/charchy-send-node/issues). Questions about your account: [support@charchy.krd](mailto:support@charchy.krd) (quote `error.requestId`). Security reports: see [SECURITY.md](https://github.com/charchyy/charchy-send-node/blob/main/SECURITY.md).
 
 ## Development
 

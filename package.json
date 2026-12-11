@@ -1,16 +1,16 @@
 {
   "name": "@charchy/send",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The official TypeScript SDK for Charchy Send — transactional email from your own domain. Zero dependencies; Node 22+, Bun, Deno, Vercel Edge and Cloudflare Workers.",
   "license": "MIT",
   "author": "Charchy <support@charchy.krd> (https://charchy.krd)",
   "homepage": "https://charchy.krd/docs/sdks/node",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/charchyy/charchy-send.git"
+    "url": "git+https://github.com/charchyy/charchy-send-node.git"
   },
   "bugs": {
-    "url": "https://github.com/charchyy/charchy-send/issues",
+    "url": "https://github.com/charchyy/charchy-send-node/issues",
     "email": "support@charchy.krd"
   },
   "keywords": [
@@ -84,7 +84,7 @@
   },
   "peerDependencies": {
     "@react-email/render": ">=1.0.0",
-    "hono": "^4.0.0"
+    "hono": "^4.0.0 || ^5.0.0"
   },
   "peerDependenciesMeta": {
     "@react-email/render": {
@@ -97,9 +97,9 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
     "@react-email/render": "2.3.1",
-    "@types/node": "^24.10.4",
+    "@types/node": "^24.19.4",
     "@types/react": "19.3.3",
-    "hono": "4.13.23",
+    "hono": "5.0.1",
     "openapi-typescript": "7.13.0",
     "publint": "0.3.25",
     "react": "19.3.1",

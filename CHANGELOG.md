@@ -2,9 +2,11 @@
 
 `@charchy/send` follows semantic versioning. Until 1.0 (after the private beta), a minor version may change the API; a patch never does.
 
-## Unreleased
+## 0.3.0 — 2026-12-11
 
 - Node 22 or newer (`engines.node` `>=22`). Node 18 and 20 are past end of life; Node 18's `node:crypto` fallback for Web Crypto is removed, since every supported runtime has a global `crypto`. Bun, Deno, Vercel Edge and Cloudflare Workers are unchanged.
+- `@charchy/send/hono` supports Hono 5 as well as 4 (peer `hono` `^4.0.0 || ^5.0.0`). On Hono 5 a webhook whose body a middleware already read as form data still verifies, because Hono 5 keeps the raw bytes; on Hono 4 it is still answered `500` with a `WebhookBodyUnavailableError`.
+- The repository is now `github.com/charchyy/charchy-send-node`; the old URL redirects. The package name is unchanged.
 
 ## 0.2.0 — 2026-11-21
 
