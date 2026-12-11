@@ -2,6 +2,10 @@
 
 `@charchy/send` follows semantic versioning. Until 1.0 (after the private beta), a minor version may change the API; a patch never does.
 
+## Unreleased
+
+- Node 22 or newer (`engines.node` `>=22`). Node 18 and 20 are past end of life; Node 18's `node:crypto` fallback for Web Crypto is removed, since every supported runtime has a global `crypto`. Bun, Deno, Vercel Edge and Cloudflare Workers are unchanged.
+
 ## 0.2.0 — 2026-11-21
 
 `@charchy/send/hono`: Charchy Send for Hono apps, where a Cloudflare Workers secret is a binding on `c.env` and not in `process.env`. `hono` 4 is an optional peer dependency; the root entry is unchanged and still has no dependencies.

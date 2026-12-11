@@ -1,8 +1,8 @@
 /**
- * What the SDK needs from the runtime, read defensively: Node 18+, Bun,
+ * What the SDK needs from the runtime, read defensively: Node 22+, Bun,
  * Deno, Vercel Edge and Cloudflare Workers all have `fetch`, `Headers`,
- * `TextEncoder`, `btoa` and (except Node 18) a global Web Crypto. Nothing
- * here imports a Node module at the top level.
+ * `TextEncoder`, `btoa` and a global Web Crypto. Nothing here imports a
+ * Node module.
  */
 
 type ProcessLike = { env?: Record<string, string | undefined> }
@@ -32,18 +32,11 @@ export function resetBrowserWarning(): void {
   browserWarningShown = false
 }
 
-/**
- * Web Crypto. Global everywhere but Node 18, where it lives on
- * `node:crypto` — imported only then, with a specifier bundlers leave alone.
- */
+/** Web Crypto: global on every supported runtime (Node 22+, Bun, Deno, edge). */
 export async function webCrypto(): Promise<Crypto> {
   const global = (globalThis as { crypto?: Crypto }).crypto
   if (global?.subtle) return global
-  // Built at run time: a literal would be bundled (or refused) by edge bundlers that never reach this line.
-  const specifier = ["node", "crypto"].join(":")
-  const nodeCrypto = (await import(/* webpackIgnore: true */ /* @vite-ignore */ specifier)) as { webcrypto?: Crypto }
-  if (!nodeCrypto.webcrypto?.subtle) throw new Error("[@charchy/send] Web Crypto is not available in this runtime.")
-  return nodeCrypto.webcrypto
+  throw new Error("[@charchy/send] Web Crypto is not available in this runtime. The SDK needs Node 22+, Bun, Deno or an edge runtime.")
 }
 
 export async function randomUUID(): Promise<string> {

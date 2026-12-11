@@ -1,7 +1,7 @@
 {
   "name": "@charchy/send",
   "version": "0.2.0",
-  "description": "The official TypeScript SDK for Charchy Send — transactional email from your own domain. Zero dependencies; Node 18+, Bun, Deno, Vercel Edge and Cloudflare Workers.",
+  "description": "The official TypeScript SDK for Charchy Send — transactional email from your own domain. Zero dependencies; Node 22+, Bun, Deno, Vercel Edge and Cloudflare Workers.",
   "license": "MIT",
   "author": "Charchy <support@charchy.krd> (https://charchy.krd)",
   "homepage": "https://charchy.krd/docs/sdks/node",
@@ -66,7 +66,7 @@
     "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "publishConfig": {
     "access": "public",

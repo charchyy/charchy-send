@@ -2,7 +2,7 @@
 
 The official TypeScript SDK for [Charchy Send](https://charchy.krd/docs) (Namabar) — transactional email from your own domain: sign-in codes, password resets, receipts, order and booking updates.
 
-Zero dependencies. Node 18+, Bun, Deno, Vercel Edge and Cloudflare Workers. ESM and CommonJS, fully typed.
+Zero dependencies. Node 22+, Bun, Deno, Vercel Edge and Cloudflare Workers. ESM and CommonJS, fully typed.
 
 ```bash
 npm install @charchy/send
@@ -365,7 +365,7 @@ The key must be `chy_live_` or `chy_test_` and 64 hex characters, checked on eac
 
 ## Runtimes
 
-Uses only `fetch`, `FormData`, `Blob`, `TextEncoder` and Web Crypto. On Cloudflare Workers the key is a binding, not `process.env`: pass it (`new CharchySend(env.CHARCHY_SEND_KEY)`), or use [`@charchy/send/hono`](#hono). Node 18+ (on Node 18, Web Crypto comes from `node:crypto`), Bun, Deno (`npm:@charchy/send`), Vercel Edge and Node runtimes, Cloudflare Workers, AWS Lambda. `react` needs `@react-email/render`, which needs Node 20+.
+Uses only `fetch`, `FormData`, `Blob`, `TextEncoder` and Web Crypto. On Cloudflare Workers the key is a binding, not `process.env`: pass it (`new CharchySend(env.CHARCHY_SEND_KEY)`), or use [`@charchy/send/hono`](#hono). Node 22+, Bun, Deno (`npm:@charchy/send`), Vercel Edge and Node runtimes, Cloudflare Workers, AWS Lambda.
 
 ## Types
 
